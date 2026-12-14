@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NLS 1968 font specimen</title>
+<meta name="claude:search" content="Type specimen for a monoline stroke font recreating the display characters of the 1968 NLS online system demo. Shows the full 96-code character set, a side-by-side with frames from the demo film, and a box to type your own text. Looks like a grey-green CRT screen with dark vector lettering.">
+<style>
+@font-face{font-family:NLS;src:url(NLS1968-Regular.ttf);font-weight:400}
+@font-face{font-family:NLS;src:url(NLS1968-Bold.ttf);font-weight:700}
+:root{color-scheme:light dark;--bg:light-dark(#c8d2ce,#101614);--ink:light-dark(#121816,#cfe3da);--soft:light-dark(#9fb0aa,#2a3632);--acc:light-dark(#b0201a,#ff7a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:24px 16px 64px}
+.nls{font-family:NLS,monospace}
+h1{font:700 clamp(32px,6vw,52px)/1.05 NLS,monospace;margin:24px 0 8px}
+h2{font:700 24px/1.2 NLS,monospace;margin:48px 0 12px}
+.hero{font:700 clamp(18px,3.2vw,34px)/1.5 NLS,monospace;white-space:pre-wrap;background:var(--soft);padding:24px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
+.cell{background:var(--soft);text-align:center;padding:8px 2px 4px;border-bottom:4px solid transparent}
+.cell b{display:block;font:400 34px/1.2 NLS,monospace}.cell small{font-size:13px;opacity:.75}
+.traced{border-color:var(--ink)}.guessed{border-color:var(--acc)}.table{border-color:#5b7f74}
+textarea{width:100%;font:700 22px/1.4 NLS,monospace;background:var(--soft);color:var(--ink);border:0;padding:16px;min-height:110px}
+textarea:focus{outline:3px solid var(--acc)}
+img{max-width:100%;display:block}
+p{max-width:70ch}
+</style></head><body><main>
+<h1>NLS 1968</h1>
+<p>A monoline recreation of the characters Doug Engelbart's NLS drew on its vector CRTs in the December 1968 demo. 96 codes, capitals only, as the hardware had them.</p>
+<pre class="hero" id="hero">/SHOPLIST, 12/09/68 1127:50 &#x203e;D&#x203e;CE ;
+1   ORANGES       10  TOMATO SOUP
+2   APPLES        12  NOODLES (ELBOW KIND)
+BOOTSTRAPPING: THE SPECIFIC EXPERIMENTAL
+SYSTEM IS FOR THE REAL-LIFE USE OF THE
+SYSTEM-DEVELOPMENT TEAM.  &#x2191;</pre>
+<h2>Try it</h2>
+<textarea id="try" aria-label="Type to preview the font">JUMP TO LINK  (FIGA, 1:NWGP)  @ 1+1=2 ?</textarea>
+<h2>Demo frame against the font</h2>
+<p>Each pair: a 20-frame average from the original 1968 film master, then the same words in NLS 1968 Bold.</p>
+<img src="compare.png" alt="Demo frames above lines set in the font">
+<h2>The 1968 set</h2>
+<p>Underline colour shows where each shape comes from: dark = traced from the demo film, green-grey = form given in the 1968 SRI table, red = in the set but not seen, drawn in the same style.</p>
+<div class="grid" id="grid"></div>
+<h2>Source table</h2>
+<p>SRI ARC, Development of a Multidisplay Time-Shared Computer Facility, April 1968, appendix B, page B-40.</p>
+<img src="charset-table-1968-p117.png" alt="Typed 1968 character set table">
+</main>
+<script>
+{
+const S={table:"← _ ⇥ ↲ ␣ ◇ |",traced:"( ) , - . / : [ ] ↑ 0 1 2 3 4 5 6 7 8 9 A B C D E F G H I K L M N O P R S T U V W X Y · ‾",guessed:"! \" # $ % & ' * + ; < = > ? @ \\ J Q Z"};
+const cells=[];for(const k in S)for(const ch of S[k].split(" "))cells.push([ch,k]);
+const order=c=>c.charCodeAt(0);cells.sort((a,b)=>order(a[0])-order(b[0]));
+const esc=s=>s.replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+document.getElementById("grid").innerHTML=cells.map(([c,k])=>`<div class="cell ${k}"><b>${c==="‾"?"‾A":esc(c)}</b><small>${k}</small></div>`).join("");
+const t=document.getElementById("try");
+try{const v=localStorage.getItem("nls-try");if(v)t.value=v}catch(e){}
+t.addEventListener("input",()=>{try{localStorage.setItem("nls-try",t.value)}catch(e){}});
+}
+</script></body></html>
