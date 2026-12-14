@@ -46,3 +46,6 @@ stroke design. The old frames.json stays for reference.
 
 ### Crisper core (2026-12-14)
 Samples are unsharp-masked (SHARPEN 1.5, sigma 4) before tracing, the core is traced at ink 0.55, and the glow is one faint layer. The specimen shows the font dark on a light film-grey ground, blur off by default.
+
+### NLS 1968 Embossed (2026-12-14)
+build_emboss.py: the clean stroke design at bold weight with the film emboss as vector COLR layers (rim right 0.085 cap, shade left 0.04 cap, trail 0.45 advance). fonts/NLS1968Embossed-Regular.ttf.
