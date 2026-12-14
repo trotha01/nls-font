@@ -35,3 +35,11 @@ scan line. This is analog video overshoot and tube smear, not lighting. Measured
 layers under the glow: a trailing streak (palette 3), a dark pre-shoot copy 3 px left (palette 3)
 and a pale overshoot copy 7 px right (palette 2), in 80 px-cap canvas pixels. It is one fixed effect
 on every letter; the rim is white, so it shows on light grounds and fades on dark ones.
+
+### Sharper source frames (2026-12-14)
+The first Screen build used close-up shots (reel 1 at 9:03, 25:30, 26:45), which are soft. All three
+reels were scored for text sharpness at 1 fps and checked by eye; the clearest text is the
+full-screen shopping list at reel 1, 9:08-9:12 (screen/frames/r1_548.png, r1_552.png). The font is
+now built only from those (screen/frames_sharp.json): 292 letters, 30 characters from film. V was
+dropped (its two samples were mislabelled E); V, J, Q, X, Z and most punctuation come from the
+stroke design. The old frames.json stays for reference.
