@@ -21,3 +21,9 @@ table = form given in the 1968 table; traced = seen in demo frames/photos; guess
 
 ## Choices
 - Lower case a-z map to the capitals (the 1968 hardware showed none). `^` maps to `↑`; `_` is the out-of-cell underline. Overbar (U+203E) and `_` have zero advance, so type them before the letter they mark, as on NLS.
+
+## Screen font (added 2026-12-14)
+- Frames: 20-frame temporal averages from the reel 1 DVD master at 543 s (grocery list, close CRT shot) and 1530 s / 1605 s (ARC goals and approach pages, projected screen). Saved in `screen/frames/`; transcriptions in `screen/frames.json`.
+- Letters are cut out by slot (the display is monospaced), keeping each letter's own vertical offset from the fitted line, so the screen's real jitter stays in the samples. A sample is kept only if it matches the median of its own letter better than any other letter's (`screen/select_crops.py`).
+- Aspect: the DVD is 720x480 shown at 4:3, so traced widths are scaled by 1/1.125. Advance is the measured pitch (0.79 x the bloomed cap height).
+- Per-glyph source for the Screen font: `screen/screen-sources.json`.
