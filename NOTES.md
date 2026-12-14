@@ -49,3 +49,18 @@ Samples are unsharp-masked (SHARPEN 1.5, sigma 4) before tracing, the core is tr
 
 ### NLS 1968 Embossed (2026-12-14)
 build_emboss.py: the clean stroke design at bold weight with the film emboss as vector COLR layers (rim right 0.085 cap, shade left 0.04 cap, trail 0.45 advance). fonts/NLS1968Embossed-Regular.ttf.
+
+### Why it looks handwritten, and NLS 1968 Embossed v0.2 (2026-12-14)
+On the film (reel 1, shopping list) the lettering reads as hand-drawn because:
+- upright strokes are heavier than flat ones: the camera smears along the horizontal scan line, so
+  a vertical stroke spreads sideways while a horizontal one only gets longer;
+- stroke ends and corners swell into round blobs: the beam slowed and dwelt where a stroke started,
+  stopped or turned, so those points got more light;
+- each letter's baseline and height drift by a few percent, and letters tilt slightly: analog
+  deflection noise and the curved, keystoned CRT face seen at an angle by the camera;
+- straight strokes bow a little and stroke points wander: the analog stroke generator was not exact;
+- no two copies of a letter match, and spacing is not perfectly even;
+- small holes in B, 8, 6 and A fill in, and brightness varies from letter to letter.
+build_emboss.py now reproduces the first five in vector form: verticals 1.3x as thick as horizontals,
+blobs at ends and turns over 70 degrees, per-letter baseline (+-5% cap), size (+-3%) and tilt (+-2 deg)
+jitter, point wobble (+-0.12 grid) and bowed long strokes, with three alternates per glyph cycled by calt.
