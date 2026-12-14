@@ -43,6 +43,12 @@ CELL_W, CELL_H = 140, 200    # working canvas; baseline at y=150 from top, centr
 BASE_Y, MID_X = 150, 70
 CORE = 0.36                 # ink level traced for the core
 GLOW = (0.08, 0.16, 0.26)   # stepped ink levels for the soft glow layers (outermost first)
+# Video "emboss" measured on frames t543/t1530/t1605 (cap ~ 28 px there): a bright overshoot rim
+# just right of each stroke, a faint dark pre-shoot left of it, and a pale trailing streak along
+# the scan lines. In canvas pixels (PX_CAP = 80).
+RIM_DX, RIM_LEVEL = 7, 0.18          # light copy shifted right, minus the ink itself
+SHADOW_DX, SHADOW_LEVEL = -3, 0.35   # dark copy shifted left, minus the ink itself
+STREAK_DECAY, STREAK_LEVEL = 0.97, 0.12
 MIN_SAMPLES = 2
 VARIANTS = 3
 FAMILY = "NLS 1968 Screen"
@@ -153,6 +159,22 @@ def main(root, outdir):
         glyf[g] = glyph_from(*trace(inks[g], CORE))
         soft = ndimage.gaussian_filter(inks[g], 2.5)
         colr[g] = []
+        ink = inks[g]
+        core = ndimage.gaussian_filter(ink, 1.0)
+        streak = np.zeros_like(ink)
+        run = np.zeros(ink.shape[0])
+        for x in range(ink.shape[1]):
+            run = np.maximum(run * STREAK_DECAY, ndimage.gaussian_filter1d(ink[:, x], 3))
+            streak[:, x] = run
+        streak = np.clip(streak - core * 2, 0, 1)
+        rim = np.clip(np.roll(core, RIM_DX, axis=1) - core * 1.5, 0, 1)
+        shadow = np.clip(np.roll(core, SHADOW_DX, axis=1) - core * 1.5, 0, 1)
+        for n, img, lv, pal in ((f"{g}.streak", streak, STREAK_LEVEL, 3),
+                                (f"{g}.shadow", shadow, SHADOW_LEVEL, 3),
+                                (f"{g}.rim", rim, RIM_LEVEL, 2)):
+            glyf[n] = glyph_from(*trace(img, lv))
+            layer_names.append(n)
+            colr[g].append((n, pal))
         for i, lv in enumerate(GLOW):
             n = f"{g}.glow{i}"
             glyf[n] = glyph_from(*trace(soft, lv))
@@ -190,7 +212,9 @@ def main(root, outdir):
     fb.setupHead(unitsPerEm=UPM, fontRevision=0.2)
     fb.font["COLR"] = buildCOLR(colr)
     # palette: 1 = glow, a faint mid grey that reads on light and dark grounds
-    fb.font["CPAL"] = buildCPAL([[(0.07, 0.09, 0.09, 1.0), (0.45, 0.5, 0.48, 0.2)]])
+    fb.font["CPAL"] = buildCPAL([[(0.07, 0.09, 0.09, 1.0), (0.45, 0.5, 0.48, 0.2),
+                                     (1.0, 1.0, 0.98, 0.95),     # 2 = overshoot rim
+                                     (0.2, 0.22, 0.22, 0.10)]])  # 3 = shadow and streak
 
     # calt: cycle base -> v1 -> v2 -> v3 -> base along a run of letters
     bases = list(names.values())

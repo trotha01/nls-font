@@ -27,3 +27,11 @@ table = form given in the 1968 table; traced = seen in demo frames/photos; guess
 - Letters are cut out by slot (the display is monospaced), keeping each letter's own vertical offset from the fitted line, so the screen's real jitter stays in the samples. A sample is kept only if it matches the median of its own letter better than any other letter's (`screen/select_crops.py`).
 - Aspect: the DVD is 720x480 shown at 4:3, so traced widths are scaled by 1/1.125. Advance is the measured pitch (0.79 x the bloomed cap height).
 - Per-glyph source for the Screen font: `screen/screen-sources.json`.
+
+### Video emboss layers (added 2026-12-14)
+The film's letters look raised: a bright rim right of strokes and a long darker trail along each
+scan line. This is analog video overshoot and tube smear, not lighting. Measured on t543/t1530/t1605
+(stroke profiles across 1200-2500 stroke centres per frame), the Screen font now has three more COLR
+layers under the glow: a trailing streak (palette 3), a dark pre-shoot copy 3 px left (palette 3)
+and a pale overshoot copy 7 px right (palette 2), in 80 px-cap canvas pixels. It is one fixed effect
+on every letter; the rim is white, so it shows on light grounds and fades on dark ones.
