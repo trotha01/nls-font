@@ -10,6 +10,8 @@ same effect is made in vector form from the crisp stroke outlines, so edges stay
   layer 3  core    the letter                                    text colour
 
 Usage: python build_emboss.py [outdir]
+Builds three fonts: NLS 1968 Hand (clean strokes, hand-drawn), NLS 1968 Embossed (exact
+strokes, emboss) and NLS 1968 Embossed Hand (both).
 """
 import sys
 from pathlib import Path
@@ -29,8 +31,12 @@ from shapely.ops import unary_union
 import glyphs as G
 from build import ADVANCE, UNIT, UPM, draw, glyph_name, outline
 
-FAMILY = "NLS 1968 Embossed"
-VERSION = "0.2"
+VERSION = "0.3"
+STYLES = {  # file stem: (family, emboss, hand)
+    "NLS1968Hand": ("NLS 1968 Hand", False, True),
+    "NLS1968Embossed": ("NLS 1968 Embossed", True, False),
+    "NLS1968EmbossedHand": ("NLS 1968 Embossed Hand", True, True),
+}
 WEIGHT = G.WEIGHT * 1.3   # the film letters read bold
 CAP = G.CAPHEIGHT * UNIT
 RIM_DX = 0.085 * CAP      # film: ~7 px right of an 80 px cap
@@ -102,7 +108,9 @@ def layers(core):
     return {"trail": (trail, 2), "shade": (shade, 2), "rim": (rim, 1)}
 
 
-def main(outdir):
+def main(outdir, stem):
+    FAMILY, emboss, hand = STYLES[stem]
+    nvar = VARIANTS if hand else 0
     order = [".notdef", "space"] + [glyph_name(c) for c in G.GLYPHS if c != " "]
     cmap = {32: "space"}
     for c in G.GLYPHS:
@@ -117,6 +125,9 @@ def main(outdir):
     for c, strokes in G.GLYPHS.items():
         if c != " ":
             n = glyph_name(c)
+            if not hand:
+                geoms[n] = outline(strokes, WEIGHT)
+                continue
             geoms[n] = hand_outline(strokes, WEIGHT, 0 if c in G.ZERO_ADVANCE else 11)
             variants[n] = []
             for v in range(1, VARIANTS + 1):
@@ -126,7 +137,7 @@ def main(outdir):
     order += [vn for vs in variants.values() for vn in vs]
 
     colr, extra = {}, []
-    for n in list(order[2:]):
+    for n in list(order[2:]) if emboss else []:
         lay = layers(geoms[n])
         if not lay:
             continue
@@ -161,8 +172,8 @@ def main(outdir):
     fb.setupHorizontalHeader(ascent=asc, descent=desc)
     fb.setupNameTable({
         "familyName": FAMILY, "styleName": "Regular",
-        "uniqueFontIdentifier": f"NLS1968Embossed-Regular-{VERSION}",
-        "fullName": f"{FAMILY} Regular", "psName": "NLS1968Embossed-Regular",
+        "uniqueFontIdentifier": f"{stem}-Regular-{VERSION}",
+        "fullName": f"{FAMILY} Regular", "psName": f"{stem}-Regular",
         "version": f"Version {VERSION}",
         "copyright": "Recreation of the SRI ARC NLS (1968) display character set. OFL-1.1.",
         "licenseDescription": "SIL Open Font License 1.1",
@@ -173,7 +184,8 @@ def main(outdir):
     fb.font["OS/2"].panose = pan
     fb.setupPost(isFixedPitch=1)
     fb.setupHead(unitsPerEm=UPM, fontRevision=float(VERSION))
-    fb.font["COLR"] = buildCOLR(colr)
+    if emboss:
+        fb.font["COLR"] = buildCOLR(colr)
     bases = list(variants)
     cls = {0: bases, **{i: [variants[b][i - 1] for b in bases] for i in range(1, VARIANTS + 1)}}
     fea = "".join(f"@c{i} = [{' '.join(v)}];\n" for i, v in cls.items())
@@ -181,10 +193,12 @@ def main(outdir):
     for i in range(1, VARIANTS):
         fea += f"  sub @c{i} @c0' by @c{i + 1};\n"
     fea += "  sub @c0 @c0' by @c1;\n} cyc;\nfeature calt { lookup cyc; } calt;\n"
-    addOpenTypeFeaturesFromString(fb.font, fea)
+    if nvar:
+        addOpenTypeFeaturesFromString(fb.font, fea)
     # 0 unused, 1 = pale overshoot rim, 2 = faint dark shade and trail
-    fb.font["CPAL"] = buildCPAL([[(0.07, 0.09, 0.09, 1.0), (1.0, 1.0, 0.98, 0.9), (0.15, 0.17, 0.17, 0.10)]])
-    path = Path(outdir) / "NLS1968Embossed-Regular.ttf"
+    if emboss:
+        fb.font["CPAL"] = buildCPAL([[(0.07, 0.09, 0.09, 1.0), (1.0, 1.0, 0.98, 0.9), (0.15, 0.17, 0.17, 0.10)]])
+    path = Path(outdir) / f"{stem}-Regular.ttf"
     fb.save(str(path))
     return path
 
@@ -192,4 +206,5 @@ def main(outdir):
 if __name__ == "__main__":
     out = Path(sys.argv[1] if len(sys.argv) > 1 else "fonts")
     out.mkdir(parents=True, exist_ok=True)
-    print(main(out))
+    for stem in STYLES:
+        print(main(out, stem))

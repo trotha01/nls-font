@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NLS 1968 font specimen</title>
+<meta name="claude:search" content="Type specimen for a monoline stroke font recreating the display characters of the 1968 NLS online system demo. Shows the full 96-code character set, a side-by-side of a font traced from the demo film with the film itself, a clean stroke version, and a box to type your own text. Looks like a grey-green CRT screen with dark vector lettering.">
+<style>
+@font-face{font-family:NLS;src:url(NLS1968-Regular.ttf);font-weight:400}
+@font-face{font-family:NLS;src:url(NLS1968-Bold.ttf);font-weight:700}
+@font-face{font-family:NLSEmb;src:url(NLS1968Embossed-Regular.ttf)}
+@font-face{font-family:NLSHand;src:url(NLS1968Hand-Regular.ttf)}
+@font-face{font-family:NLSEmbHand;src:url(NLS1968EmbossedHand-Regular.ttf)}
+.tb{font-size:24px;line-height:1.5;background:#c9ccc8;color:#141816;border:0;padding:16px;width:100%;min-height:155px;-webkit-text-stroke:.9px #141816}
+@font-face{font-family:NLSScreen;src:url(NLS1968Screen-Regular.ttf)}
+.scr{font-family:NLSScreen,monospace;font-weight:400}
+.soft{filter:blur(.7px)}
+label{display:inline-flex;gap:8px;align-items:center;min-height:44px;font-size:16px}
+:root{color-scheme:light dark;--bg:light-dark(#c8d2ce,#101614);--ink:light-dark(#121816,#cfe3da);--soft:light-dark(#9fb0aa,#2a3632);--acc:light-dark(#b0201a,#ff7a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:24px 16px 64px}
+.nls{font-family:NLS,monospace}
+h1{font:700 clamp(32px,6vw,52px)/1.05 NLS,monospace;margin:24px 0 8px}
+h2{font:700 24px/1.2 NLS,monospace;margin:48px 0 12px}
+.hero{font:400 clamp(18px,3.2vw,34px)/1.45 NLSScreen,monospace;white-space:pre-wrap;background:#c9ccc8;color:#141816;padding:24px;margin:0}
+#try{background:#c9ccc8;color:#141816}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
+.cell{background:var(--soft);text-align:center;padding:8px 2px 4px;border-bottom:4px solid transparent}
+.cell b{display:block;font:400 34px/1.2 NLS,monospace}.cell small{font-size:13px;opacity:.75}
+.traced{border-color:var(--ink)}.guessed{border-color:var(--acc)}.table{border-color:#5b7f74}
+textarea{width:100%;font:700 22px/1.4 NLS,monospace;background:var(--soft);color:var(--ink);border:0;padding:16px;min-height:110px}
+textarea:focus{outline:3px solid var(--acc)}
+img{max-width:100%;display:block}
+p{max-width:70ch}
+</style></head><body><main>
+<h1>NLS 1968</h1>
+<p>The lettering Doug Engelbart's NLS drew on its CRTs in the December 1968 demo. NLS 1968 Screen is traced from letters cut out of the original film, rotating through real samples, so no two neighbours match. A clean stroke version comes with it.</p>
+<label><input type="checkbox" id="soft"> Film softness (CSS blur)</label>
+<pre class="hero" id="hero">/SHOPLIST, 12/09/68 1127:50 &#x203e;D&#x203e;CE ;
+1   ORANGES       10  TOMATO SOUP
+2   APPLES        12  NOODLES (ELBOW KIND)
+BOOTSTRAPPING: THE SPECIFIC EXPERIMENTAL
+SYSTEM IS FOR THE REAL-LIFE USE OF THE
+SYSTEM-DEVELOPMENT TEAM.  &#x2191;</pre>
+<h2>Try it</h2>
+<textarea style="font-family:NLSScreen,monospace;font-weight:400" id="try" aria-label="Type to preview the font">JUMP TO LINK  (FIGA, 1:NWGP)  @ 1+1=2 ?</textarea>
+<h2>Clean and embossed</h2>
+<p>Three fonts built from the clean strokes. Type in any box to try it.</p>
+<h3>NLS 1968 Embossed</h3>
+<p>Exact strokes with the film's video emboss as sharp layers: a pale rim on the right, a faint shade on the left and a grey trail along the line.</p>
+<textarea id="tryemb" class="tb" style="font-family:NLSEmb,monospace" aria-label="Type to preview NLS 1968 Embossed">/SHOPLIST, 12/09/68 1127:50
+1   ORANGES     10  TOMATO SOUP
+2   APPLES      12  NOODLES (ELBOW KIND)</textarea>
+<h3>NLS 1968 Hand</h3>
+<p>The clean strokes made uneven like the film, without emboss: upright strokes heavier than flat ones, blobs where the beam paused, each letter slightly shifted, resized and tilted, and three versions of each letter rotated so neighbours differ.</p>
+<textarea id="tryhand" class="tb" style="font-family:NLSHand,monospace" aria-label="Type to preview NLS 1968 Hand">/SHOPLIST, 12/09/68 1127:50
+1   ORANGES     10  TOMATO SOUP
+2   APPLES      12  NOODLES (ELBOW KIND)</textarea>
+<h3>NLS 1968 Embossed Hand</h3>
+<p>Both: the hand-drawn letters with the emboss.</p>
+<textarea id="tryembhand" class="tb" style="font-family:NLSEmbHand,monospace" aria-label="Type to preview NLS 1968 Embossed Hand">/SHOPLIST, 12/09/68 1127:50
+1   ORANGES     10  TOMATO SOUP
+2   APPLES      12  NOODLES (ELBOW KIND)</textarea>
+<h2>Why the film looks handwritten</h2>
+<ol>
+<li><b>Uneven stroke weight.</b> Upright strokes are heavier than flat ones: the camera smears the picture sideways along its scan lines, so verticals spread wider while horizontals only get longer. The bars of E and F look thin; the sides of N and the stems of P and R look fat.</li>
+<li><b>Swollen ends and corners.</b> The beam slowed wherever a stroke started, stopped or turned, and those points got more light, so stroke ends and sharp corners swell into round blobs, like a pen pausing before it lifts.</li>
+<li><b>Letters that don't line up.</b> Each letter sits a little higher or lower, is a little taller or shorter, and some lean slightly: analog noise in the beam's aim, and a curved screen filmed at an angle.</li>
+<li><b>Wobbly strokes.</b> Straight lines bow slightly and their ends miss their marks, because the 1968 stroke hardware wasn't precise. No two copies of a letter match, and spacing is a little uneven.</li>
+<li><b>Filled-in holes and uneven darkness.</b> The small holes in B, 8, 6 and A partly fill in, and some letters are darker than their neighbours.</li>
+</ol>
+<p>NLS 1968 Embossed copies the first four: upright strokes 1.3 times as thick as flat ones; round blobs at stroke ends and sharp corners only; each letter moved up or down by up to 5% of its height, resized by up to 3% and tilted by up to 2°; small wobble and bow in strokes; and three versions of every letter, rotated so neighbours never match. It leaves out the fifth: filled holes hurt reading, and a font can't vary darkness per letter.</p>
+<h2>Film against the font</h2>
+<p>Top: the 1968 film, reel 1 at 9:08, the sharpest page in the three reels. Bottom: NLS 1968 Screen, no blur. The pale rim to the right of each letter, the faint shade to its left and the grey trail along the line copy the video overshoot and smear in the film.</p>
+<img src="compare-screen.png" alt="Film frame above the same words set in NLS 1968 Screen">
+<h2>The clean stroke version</h2>
+<p>Each pair: the film, then NLS 1968 Bold.</p>
+<img src="compare.png" alt="Demo frames above lines set in the stroke font">
+<h2>The 1968 set</h2>
+<p>Underline colour shows where each shape comes from: dark = traced from the demo film, green-grey = form given in the 1968 SRI table, red = in the set but not seen, drawn in the same style.</p>
+<div class="grid" id="grid"></div>
+<h2>Source table</h2>
+<p>SRI ARC, Development of a Multidisplay Time-Shared Computer Facility, April 1968, appendix B, page B-40.</p>
+<img src="charset-table-1968-p117.png" alt="Typed 1968 character set table">
+</main>
+<script>
+{
+const S={table:"← _ ⇥ ↲ ␣ ◇ |",traced:"( ) , - . / : [ ] ↑ 0 1 2 3 4 5 6 7 8 9 A B C D E F G H I K L M N O P R S T U V W X Y · ‾",guessed:"! \" # $ % & ' * + ; < = > ? @ \\ J Q Z"};
+const cells=[];for(const k in S)for(const ch of S[k].split(" "))cells.push([ch,k]);
+const order=c=>c.charCodeAt(0);cells.sort((a,b)=>order(a[0])-order(b[0]));
+const esc=s=>s.replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+document.getElementById("grid").innerHTML=cells.map(([c,k])=>`<div class="cell ${k}"><b>${c==="‾"?"‾A":esc(c)}</b><small>${k}</small></div>`).join("");
+const t=document.getElementById("try");
+document.getElementById("soft").addEventListener("change",e=>{for(const el of [document.getElementById("hero"),t])el.classList.toggle("soft",e.target.checked)});
+try{const v=localStorage.getItem("nls-try");if(v)t.value=v}catch(e){}
+t.addEventListener("input",()=>{try{localStorage.setItem("nls-try",t.value)}catch(e){}});
+}
+</script></body></html>
