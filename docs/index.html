@@ -9,7 +9,8 @@
 @font-face{font-family:NLSHand;src:url(NLS1968Hand-Regular.ttf)}
 @font-face{font-family:NLSEmbHand;src:url(NLS1968EmbossedHand-Regular.ttf)}
 .tb{line-height:1.5;white-space:pre;overflow-x:auto;background:#c9ccc8;color:#141816;border:0;padding:16px;width:100%;min-height:0}
-#sliders label{display:flex;flex-direction:column;gap:4px}
+.sl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 20px;margin:8px 0;font-size:13px}
+.sl label{display:flex;flex-direction:column;gap:4px}
 .pv span{display:inline-block;white-space:pre}
 @font-face{font-family:NLSScreen;src:url(NLS1968Screen-Regular.ttf)}
 .scr{font-family:NLSScreen,monospace;font-weight:400}
@@ -50,23 +51,20 @@ SYSTEM-DEVELOPMENT TEAM.  &#x2191;</pre>
 <textarea id="cetext" aria-label="Text for the three samples" style="width:100%;min-height:90px;font:15px/1.4 ui-monospace,monospace;background:#1d2321;color:#dfe3df;border:1px solid #3a423f;padding:10px">/SHOPLIST, 12/09/68 1127:50
 1   ORANGES     10  TOMATO SOUP
 2   APPLES      12  NOODLES (ELBOW KIND)</textarea>
-<div id="sliders" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 24px;margin:12px 0 4px;font-size:14px">
-<label>Boldness <output id="o_bold"></output><input type="range" id="s_bold" min="0" max="3" step="0.1" value="0.9"></label>
-<label>Emboss <output id="o_emb"></output><input type="range" id="s_emb" min="0" max="3" step="0.1" value="1"></label>
-<label>Size <output id="o_size"></output><input type="range" id="s_size" min="12" max="72" step="1" value="24"></label>
-<label>Letter spacing <output id="o_sp"></output><input type="range" id="s_sp" min="-0.15" max="0.5" step="0.01" value="0"></label>
-<label>Uneven-ness <output id="o_un"></output><input type="range" id="s_un" min="0" max="4" step="0.1" value="0"></label>
-</div>
-<p style="font-size:13px;opacity:.75">Boldness adds an outline; emboss scales the rim, shade and trail; uneven-ness adds random per-letter shift, size and tilt on top of what each font already has (0 leaves the font as built).</p>
+<p style="font-size:13px;opacity:.75">Each sample has its own sliders, and every slider works on every sample. Boldness adds an outline. Emboss sets the rim, shade and trail (0% = none). Uneven-ness: 0 = exact strokes, 1 = the hand-drawn font as built, above 1 adds extra random shift, size and tilt per letter.</p>
+
 <h3>NLS 1968 Embossed</h3>
 <p>Exact strokes with the film's video emboss as sharp layers: a pale rim on the right, a faint shade on the left and a grey trail along the line.</p>
-<div class="tb pv" data-fam="NLSEmb" style="font-family:NLSEmb,monospace;font-palette:--pNLSEmb"></div>
+<div class="sl" data-for="NLSEmb"><label>Boldness <output></output><input type="range" data-k="bold" min="0" max="3" step="0.1" value="0.9"></label><label>Emboss <output></output><input type="range" data-k="emb" min="0" max="3" step="0.1" value="1"></label><label>Size <output></output><input type="range" data-k="size" min="12" max="72" step="1" value="24"></label><label>Letter spacing <output></output><input type="range" data-k="sp" min="-0.15" max="0.5" step="0.01" value="0"></label><label>Uneven-ness <output></output><input type="range" data-k="un" min="0" max="4" step="0.1" value="0"></label></div>
+<div class="tb pv" data-fam="NLSEmb"></div>
 <h3>NLS 1968 Hand</h3>
 <p>The clean strokes made uneven like the film, without emboss: upright strokes heavier than flat ones, blobs where the beam paused, each letter slightly shifted, resized and tilted, and three versions of each letter rotated so neighbours differ.</p>
-<div class="tb pv" data-fam="NLSHand" style="font-family:NLSHand,monospace;font-palette:--pNLSHand"></div>
+<div class="sl" data-for="NLSHand"><label>Boldness <output></output><input type="range" data-k="bold" min="0" max="3" step="0.1" value="0.9"></label><label>Emboss <output></output><input type="range" data-k="emb" min="0" max="3" step="0.1" value="0"></label><label>Size <output></output><input type="range" data-k="size" min="12" max="72" step="1" value="24"></label><label>Letter spacing <output></output><input type="range" data-k="sp" min="-0.15" max="0.5" step="0.01" value="0"></label><label>Uneven-ness <output></output><input type="range" data-k="un" min="0" max="4" step="0.1" value="1"></label></div>
+<div class="tb pv" data-fam="NLSHand"></div>
 <h3>NLS 1968 Embossed Hand</h3>
 <p>Both: the hand-drawn letters with the emboss.</p>
-<div class="tb pv" data-fam="NLSEmbHand" style="font-family:NLSEmbHand,monospace;font-palette:--pNLSEmbHand"></div>
+<div class="sl" data-for="NLSEmbHand"><label>Boldness <output></output><input type="range" data-k="bold" min="0" max="3" step="0.1" value="0.9"></label><label>Emboss <output></output><input type="range" data-k="emb" min="0" max="3" step="0.1" value="1"></label><label>Size <output></output><input type="range" data-k="size" min="12" max="72" step="1" value="24"></label><label>Letter spacing <output></output><input type="range" data-k="sp" min="-0.15" max="0.5" step="0.01" value="0"></label><label>Uneven-ness <output></output><input type="range" data-k="un" min="0" max="4" step="0.1" value="1"></label></div>
+<div class="tb pv" data-fam="NLSEmbHand"></div>
 <h2>Why the film looks handwritten</h2>
 <ol>
 <li><b>Uneven stroke weight.</b> Upright strokes are heavier than flat ones: the camera smears the picture sideways along its scan lines, so verticals spread wider while horizontals only get longer. The bars of E and F look thin; the sides of N and the stems of P and R look fat.</li>
@@ -103,28 +101,30 @@ t.addEventListener("input",()=>{try{localStorage.setItem("nls-try",t.value)}catc
 }
 
 (function(){
-const ta=document.getElementById('cetext'),pvs=[...document.querySelectorAll('.pv')];
-const S=id=>document.getElementById(id);
+const ta=document.getElementById('cetext');
 const pal=document.createElement('style');document.head.appendChild(pal);
+const fmt={bold:v=>v.toFixed(1)+' px',emb:v=>Math.round(v*100)+'%',size:v=>v+' px',sp:v=>v.toFixed(2)+' em',un:v=>v.toFixed(1)};
 function rnd(i,k){let x=Math.sin(i*12.9898+k*78.233)*43758.5453;return (x-Math.floor(x))*2-1}
-function render(){
- const b=+S('s_bold').value,e=+S('s_emb').value,z=+S('s_size').value,sp=+S('s_sp').value,u=+S('s_un').value;
- S('o_bold').textContent=b.toFixed(1)+' px';S('o_emb').textContent=Math.round(e*100)+'%';
- S('o_size').textContent=z+' px';S('o_sp').textContent=sp.toFixed(2)+' em';S('o_un').textContent=u.toFixed(1)+'×';
- const a=(v,m)=>Math.min(1,v*m).toFixed(3);
- pal.textContent=['NLSEmb','NLSHand','NLSEmbHand'].map(f=>`@font-palette-values --p${f}{font-family:${f};override-colors:1 rgba(255,255,250,${a(0.9,e)}),2 rgba(38,43,43,${a(0.10,e)})}`).join('');
- const t=ta.value;
- for(const pv of pvs){
-  pv.style.fontSize=z+'px';pv.style.letterSpacing=sp+'em';
-  pv.style.webkitTextStroke=b>0?b+'px #141816':'0';
-  pv.textContent='';let i=0;
-  for(const ch of t){
-   if(ch==='\n'){pv.appendChild(document.createElement('br'));i++;continue}
-   const s=document.createElement('span');s.textContent=ch;
-   if(u>0&&ch!==' '){const dy=rnd(i,1)*0.05*u,sc=1+rnd(i,2)*0.03*u,r=rnd(i,3)*2*u,dx=rnd(i,4)*0.02*u;
-    s.style.transform=`translate(${dx}em,${dy}em) rotate(${r}deg) scale(${sc})`}
-   pv.appendChild(s);i++}
- }}
-ta.addEventListener('input',render);document.querySelectorAll('#sliders input').forEach(x=>x.addEventListener('input',render));render();
+const al=(v,m)=>Math.min(1,v*m).toFixed(3);
+function renderOne(sl){
+ const pv=sl.nextElementSibling,f=sl.dataset.for,v={};
+ sl.querySelectorAll('input').forEach(x=>{v[x.dataset.k]=+x.value;x.previousElementSibling.textContent=fmt[x.dataset.k](+x.value)});
+ const hand=v.un>=0.5,fam=hand?'NLSEmbHand':'NLSEmb',pn='--p'+f;
+ pv.style.fontFamily=fam+',monospace';pv.style.fontPalette=pn;
+ pv.dataset.pal=`@font-palette-values ${pn}{font-family:${fam};override-colors:1 rgba(255,255,250,${al(0.9,v.emb)}),2 rgba(38,43,43,${al(0.10,v.emb)})}`;
+ pv.style.fontSize=v.size+'px';pv.style.letterSpacing=v.sp+'em';
+ pv.style.webkitTextStroke=v.bold>0?v.bold+'px #141816':'0';
+ const u=Math.max(0,v.un-1);pv.textContent='';let i=0;
+ for(const ch of ta.value){
+  if(ch==='\n'){pv.appendChild(document.createElement('br'));i++;continue}
+  const s=document.createElement('span');s.textContent=ch;
+  if(u>0&&ch!==' ')s.style.transform=`translate(${rnd(i,4)*0.02*u}em,${rnd(i,1)*0.05*u}em) rotate(${rnd(i,3)*2*u}deg) scale(${1+rnd(i,2)*0.03*u})`;
+  pv.appendChild(s);i++}
+ pal.textContent=[...document.querySelectorAll('.pv')].map(p=>p.dataset.pal||'').join('');
+}
+const sls=[...document.querySelectorAll('.sl')];
+const all=()=>sls.forEach(renderOne);
+ta.addEventListener('input',all);
+sls.forEach(sl=>sl.addEventListener('input',()=>renderOne(sl)));all();
 })();
 </script></body></html>
