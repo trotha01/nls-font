@@ -43,3 +43,6 @@ full-screen shopping list at reel 1, 9:08-9:12 (screen/frames/r1_548.png, r1_552
 now built only from those (screen/frames_sharp.json): 292 letters, 31 characters from film. V was
 dropped (its two samples were mislabelled E); V, J, Q, X, Z and most punctuation come from the
 stroke design. The old frames.json stays for reference.
+
+### Crisper core (2026-12-14)
+Samples are unsharp-masked (SHARPEN 1.5, sigma 4) before tracing, the core is traced at ink 0.55, and the glow is one faint layer. The specimen shows the font dark on a light film-grey ground, blur off by default.

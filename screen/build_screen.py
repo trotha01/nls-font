@@ -41,8 +41,9 @@ ADV = 470  # replaced in main() by the measured character pitch
 PX_CAP = 80                  # samples are resampled so cap height is this many pixels
 CELL_W, CELL_H = 140, 200    # working canvas; baseline at y=150 from top, centre at x=70
 BASE_Y, MID_X = 150, 70
-CORE = 0.36                 # ink level traced for the core
-GLOW = (0.08, 0.16, 0.26)   # stepped ink levels for the soft glow layers (outermost first)
+CORE = 0.55                # ink level traced for the core (after sharpening)
+SHARPEN = 1.5
+GLOW = (0.22,)    # stepped ink levels for the soft glow layers (outermost first)
 # Video "emboss" measured on frames t543/t1530/t1605 (cap ~ 28 px there): a bright overshoot rim
 # just right of each stroke, a faint dark pre-shoot left of it, and a pale trailing streak along
 # the scan lines. In canvas pixels (PX_CAP = 80).
@@ -62,7 +63,10 @@ def load(rec, root):
     canvas = Image.new("L", (CELL_W, CELL_H), 255)
     canvas.paste(im, (round(MID_X - rec["cx"] * s), round(BASE_Y - rec["base"] * s)))
     ink = 1 - np.asarray(canvas, float) / 255
-    return ink / max(ink.max(), 1e-6)
+    ink = ink / max(ink.max(), 1e-6)
+    # undo some of the video blur: unsharp mask so the traced edge sits on the stroke, not the haze
+    ink = np.clip(ink + SHARPEN * (ink - ndimage.gaussian_filter(ink, 4)), 0, 1)
+    return ink
 
 
 def from_strokes(ch, seed):
