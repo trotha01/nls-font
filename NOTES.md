@@ -64,3 +64,9 @@ On the film (reel 1, shopping list) the lettering reads as hand-drawn because:
 build_emboss.py now reproduces the first five in vector form: verticals 1.3x as thick as horizontals,
 blobs at ends and turns over 70 degrees, per-letter baseline (+-5% cap), size (+-3%) and tilt (+-2 deg)
 jitter, point wobble (+-0.12 grid) and bowed long strokes, with three alternates per glyph cycled by calt.
+
+## Emboss measured from the film (2026-12-15)
+Frames t543, t1530, t1605 (1440 px wide). Pixels beside each stroke edge, compared with the screen's median background:
+- Right side: median 11 to 13 levels *darker* than background at 3 to 6 px; the brightest 10% reach only 0 to +18 levels. There is no bright white rim.
+- Left side: about 3 to 7 levels darker again than the right side at 3 to 6 px; the darkest 10% reach -25 to -40.
+- The specimen therefore uses a highlight of white at 7% (about +6 to +8 levels on the film's grey) and a shade of black at 10%.

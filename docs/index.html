@@ -112,7 +112,7 @@ function renderOne(sl){
  const hand=v.un>=0.5,fam=hand?'NLSEmbHand':'NLSEmb',pn='--p'+f;
  pv.style.fontFamily=fam+',monospace';pv.style.fontPalette=pn;
  pv.dataset.pal=`@font-palette-values ${pn}{font-family:${fam};override-colors:1 rgba(0,0,0,0),2 rgba(0,0,0,0)}`;
- const d=v.emb;pv.style.textShadow=d?`${d}px 0 0 rgba(226,230,224,.45),${-d}px 0 0 rgba(10,12,11,.55)`:'none';
+ const d=v.emb;pv.style.textShadow=d?`${d}px 0 0 rgba(255,255,255,.07),${-d}px 0 0 rgba(0,0,0,.10)`:'none';
  pv.style.fontSize=v.size+'px';pv.style.letterSpacing=v.sp+'em';
  pv.style.webkitTextStroke=v.bold>0?v.bold+'px #141816':'0';
  const u=Math.max(0,v.un-1);pv.textContent='';let i=0;
