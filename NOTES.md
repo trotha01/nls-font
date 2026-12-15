@@ -77,3 +77,6 @@ Edge profiles by how much open screen follows the edge (image 1466 px wide, glyp
 - Right of a stroke with less than 10 px before the next stroke (counters, between close strokes): no bump, only dark blur.
 - Left of a stroke: dark smear only (-35 at 3 px, fading by about 9 px), no highlight.
 So the rim is a scan-line overshoot after a dark-to-light change that needs open screen to show. The specimen draws it with an SVG filter: a band 0.04 to 0.17 em past the trailing edge, removed wherever a stroke lies within 0.15 em ahead.
+
+### Scan-line simulation (2026-12-15)
+The newest specimen sample draws the letters on a canvas, then runs every row through a simulated video chain in the scan direction: a fast low-pass (tau 0.035 em) plus peaking K*(fast - slow), slow tau 0.06 em, K 6 at 100%, with a 0.05 em smear on the leading side. Measured on the render (32 px): +30 levels right of open edges, matching the SHOPLIST shot (+31). Its narrow-gap suppression is weaker than the film at this size.

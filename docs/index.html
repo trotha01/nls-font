@@ -37,22 +37,17 @@ p{max-width:70ch}
 </style></head><body><main>
 <h1>NLS 1968</h1>
 <p>The lettering Doug Engelbart's NLS drew on its CRTs in the December 1968 demo. NLS 1968 Screen is traced from letters cut out of the original film, rotating through real samples, so no two neighbours match. A clean stroke version comes with it.</p>
-<label><input type="checkbox" id="soft"> Film softness (CSS blur)</label>
-<pre class="hero" id="hero">/SHOPLIST, 12/09/68 1127:50 &#x203e;D&#x203e;CE ;
-1   ORANGES       10  TOMATO SOUP
-2   APPLES        12  NOODLES (ELBOW KIND)
-BOOTSTRAPPING: THE SPECIFIC EXPERIMENTAL
-SYSTEM IS FOR THE REAL-LIFE USE OF THE
-SYSTEM-DEVELOPMENT TEAM.  &#x2191;</pre>
-<h2>Try it</h2>
-<textarea style="font-family:NLSScreen,monospace;font-weight:400" id="try" aria-label="Type to preview the font">JUMP TO LINK  (FIGA, 1:NWGP)  @ 1+1=2 ?</textarea>
-<h2>Clean and embossed</h2>
+<h2>Latest: clean and embossed</h2>
 <p>Three fonts built from the clean strokes. Type below and move the sliders; all three samples follow.</p>
 <textarea id="cetext" aria-label="Text for the three samples" style="width:100%;min-height:90px;font:15px/1.4 ui-monospace,monospace;background:#1d2321;color:#dfe3df;border:1px solid #3a423f;padding:10px">/SHOPLIST, 12/09/68 1127:50
 1   ORANGES     10  TOMATO SOUP
 2   APPLES      12  NOODLES (ELBOW KIND)</textarea>
 <p style="font-size:13px;opacity:.75">Each sample has its own sliders, and every slider works on every sample. Boldness adds an outline. Emboss sets the rim, shade and trail (0% = none). Uneven-ness: 0 = exact strokes, 1 = the hand-drawn font as built, above 1 adds extra random shift, size and tilt per letter.</p>
 
+<h3>NLS 1968 Scan-line (newest)</h3>
+<p>The emboss made the way the 1968 picture made it. The letters are drawn, then every scan line is passed through a simulated video amplifier, left to right: a fast low-pass for the beam's rise plus peaking, like the TV chain. After every dark-to-light change the signal overshoots once brighter than the background, then settles; where the next stroke comes too soon the overshoot never gets to show. A short smear runs ahead of each stroke on the other side. Tuned to the SHOPLIST shot: its settings were tuned until the simulated edge profile matched the film: right of an open edge the overshoot peaks about 30 levels above the screen (the film: 31), then fades within about 0.2 em. Emboss sets strength and which way the scan runs.</p>
+<div class="sl" data-for="Scan"><label>Boldness <output></output><input type="range" data-k="bold" min="0" max="3" step="0.1" value="0.6"></label><label>Emboss <output></output><input type="range" data-k="emb" min="-2" max="2" step="0.1" value="1"></label><label>Size <output></output><input type="range" data-k="size" min="12" max="72" step="1" value="32"></label><label>Letter spacing <output></output><input type="range" data-k="sp" min="-0.15" max="0.5" step="0.01" value="0"></label><label>Uneven-ness <output></output><input type="range" data-k="un" min="0" max="4" step="0.1" value="1"></label><label>Beam softness <output></output><input type="range" data-k="soft" min="0" max="3" step="0.1" value="1"></label></div>
+<canvas class="pv scan" data-fam="Scan" style="display:block;width:100%;background:#c9ccc8"></canvas>
 <h3>NLS 1968 Embossed</h3>
 <p>Exact strokes with the film's video emboss as sharp layers: measured from the film's SHOPLIST shot. The light rim is a scan-line overshoot: it shows just past a stroke's trailing edge, and only where open screen follows, so it is strong right of a lone upright and missing inside small counters. The other side gets a soft dark smear. The emboss slider moves the light left or right; 100% matches the film.</p>
 <div class="sl" data-for="NLSEmb"><label>Boldness <output></output><input type="range" data-k="bold" min="0" max="3" step="0.1" value="0.9"></label><label>Emboss <output></output><input type="range" data-k="emb" min="-2" max="2" step="0.1" value="1"></label><label>Size <output></output><input type="range" data-k="size" min="12" max="72" step="1" value="24"></label><label>Letter spacing <output></output><input type="range" data-k="sp" min="-0.15" max="0.5" step="0.01" value="0"></label><label>Uneven-ness <output></output><input type="range" data-k="un" min="0" max="4" step="0.1" value="0"></label></div>
@@ -65,6 +60,16 @@ SYSTEM-DEVELOPMENT TEAM.  &#x2191;</pre>
 <p>Both: the hand-drawn letters with the emboss.</p>
 <div class="sl" data-for="NLSEmbHand"><label>Boldness <output></output><input type="range" data-k="bold" min="0" max="3" step="0.1" value="0.9"></label><label>Emboss <output></output><input type="range" data-k="emb" min="-2" max="2" step="0.1" value="1"></label><label>Size <output></output><input type="range" data-k="size" min="12" max="72" step="1" value="24"></label><label>Letter spacing <output></output><input type="range" data-k="sp" min="-0.15" max="0.5" step="0.01" value="0"></label><label>Uneven-ness <output></output><input type="range" data-k="un" min="0" max="4" step="0.1" value="1"></label></div>
 <div class="tb pv" data-fam="NLSEmbHand"></div>
+
+<label><input type="checkbox" id="soft"> Film softness (CSS blur)</label>
+<pre class="hero" id="hero">/SHOPLIST, 12/09/68 1127:50 &#x203e;D&#x203e;CE ;
+1   ORANGES       10  TOMATO SOUP
+2   APPLES        12  NOODLES (ELBOW KIND)
+BOOTSTRAPPING: THE SPECIFIC EXPERIMENTAL
+SYSTEM IS FOR THE REAL-LIFE USE OF THE
+SYSTEM-DEVELOPMENT TEAM.  &#x2191;</pre>
+<h2>Try it</h2>
+<textarea style="font-family:NLSScreen,monospace;font-weight:400" id="try" aria-label="Type to preview the font">JUMP TO LINK  (FIGA, 1:NWGP)  @ 1+1=2 ?</textarea>
 <h2>Why the film looks handwritten</h2>
 <ol>
 <li><b>Uneven stroke weight.</b> Upright strokes are heavier than flat ones: the camera smears the picture sideways along its scan lines, so verticals spread wider while horizontals only get longer. The bars of E and F look thin; the sides of N and the stems of P and R look fat.</li>
@@ -103,12 +108,38 @@ t.addEventListener("input",()=>{try{localStorage.setItem("nls-try",t.value)}catc
 (function(){
 const ta=document.getElementById('cetext');
 const pal=document.createElement('style');document.head.appendChild(pal);
-const fmt={bold:v=>v.toFixed(1)+' px',emb:v=>v==0?'off':Math.round(Math.abs(v)*100)+'% of film, light '+(v>0?'right':'left'),size:v=>v+' px',sp:v=>v.toFixed(2)+' em',un:v=>v.toFixed(1)};
+const fmt={soft:v=>v.toFixed(1),bold:v=>v.toFixed(1)+' px',emb:v=>v==0?'off':Math.round(Math.abs(v)*100)+'% of film, light '+(v>0?'right':'left'),size:v=>v+' px',sp:v=>v.toFixed(2)+' em',un:v=>v.toFixed(1)};
 function rnd(i,k){let x=Math.sin(i*12.9898+k*78.233)*43758.5453;return (x-Math.floor(x))*2-1}
 const al=(v,m)=>Math.min(1,v*m).toFixed(3);
+
+function scanRender(sl,v){
+ const cv=sl.nextElementSibling,dpr=window.devicePixelRatio||1,W=cv.clientWidth||900,fs=v.size,lh=fs*1.5,lines=ta.value.split('\n');
+ const H=Math.ceil(lines.length*lh+fs*0.8);cv.style.height=H+'px';cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+ const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
+ const fam=v.un>=0.5?'NLSHand':'NLS',u=Math.max(0,v.un-1);c.font=`${fs}px ${fam},monospace`;c.fillStyle=c.strokeStyle='#000';c.lineWidth=v.bold;c.lineJoin='round';c.textBaseline='alphabetic';
+ if(v.soft>0)c.filter=`blur(${(0.012*fs*v.soft).toFixed(2)}px)`;
+ let i=0;lines.forEach((ln,row)=>{let x=fs*0.5;const y=row*lh+fs*1.1;for(const ch of ln){c.save();c.translate(x+(u?rnd(i,4)*0.02*u*fs:0),y+(u?rnd(i,1)*0.05*u*fs:0));if(u)c.rotate(rnd(i,3)*2*u*Math.PI/180);c.fillText(ch,0,0);if(v.bold>0)c.strokeText(ch,0,0);c.restore();x+=c.measureText(ch).width+v.sp*fs;i++}i++});
+ const im=c.getImageData(0,0,cv.width,cv.height),d=im.data,w=cv.width,h=cv.height;
+ const BG=[201,204,200],INK=[20,24,22],m=Math.abs(v.emb),sg=v.emb<0?-1:1,em=fs*dpr;
+ // the video chain along the scan line: a fast low-pass (the beam's rise) plus peaking (fast minus slow low-pass), which overshoots once after each dark-to-light change
+ const af=Math.exp(-1/(0.035*em)),as=Math.exp(-1/(0.06*em)),K=6*m;
+ const al=Math.exp(-1/(0.05*em)),mix=0.25*Math.min(1,m);
+ const b=new Float32Array(w),o=new Float32Array(w),p=new Float32Array(w);
+ for(let y=0;y<h;y++){
+  for(let x=0;x<w;x++)b[x]=1-d[(y*w+x)*4+3]/255;          // screen brightness: 1 = background, 0 = ink
+  if(m>0){
+   let f1=1,s1=1;for(let k=0;k<w;k++){const x=sg>0?k:w-1-k;f1=af*f1+(1-af)*b[x];s1=as*s1+(1-as)*b[x];o[x]=f1+K*(f1-s1)}
+   let q=1;for(let k=w-1;k>=0;k--){const x=sg>0?k:w-1-k;q=al*q+(1-al)*b[x];p[x]=q}
+   for(let x=0;x<w;x++)o[x]=Math.min(o[x],(1-mix)*o[x]+mix*p[x]);
+  }else o.set(b);
+  for(let x=0;x<w;x++){const t=o[x],j=(y*w+x)*4;for(let ch=0;ch<3;ch++)d[j+ch]=t<=1?INK[ch]+(BG[ch]-INK[ch])*t:BG[ch]+(255-BG[ch])*(t-1);d[j+3]=255}
+ }
+ c.putImageData(im,0,0);
+}
 function renderOne(sl){
  const pv=sl.nextElementSibling,f=sl.dataset.for,v={};
  sl.querySelectorAll('input').forEach(x=>{v[x.dataset.k]=+x.value;x.previousElementSibling.textContent=fmt[x.dataset.k](+x.value)});
+ if(f==='Scan'){scanRender(sl,v);return}
  const hand=v.un>=0.5,fam=hand?'NLSEmbHand':'NLSEmb',pn='--p'+f;
  pv.style.fontFamily=fam+',monospace';pv.style.fontPalette=pn;
  pv.dataset.pal=`@font-palette-values ${pn}{font-family:${fam};override-colors:1 rgba(0,0,0,0),2 rgba(0,0,0,0)}`;
@@ -138,7 +169,7 @@ function renderOne(sl){
  pal.textContent=[...document.querySelectorAll('.pv')].map(p=>p.dataset.pal||'').join('');
 }
 const sls=[...document.querySelectorAll('.sl')];
-const all=()=>sls.forEach(renderOne);
+const all=()=>sls.forEach(renderOne);document.fonts.ready.then(all);addEventListener('resize',()=>renderOne(sls[0]));
 ta.addEventListener('input',all);
 sls.forEach(sl=>sl.addEventListener('input',()=>renderOne(sl)));all();
 })();
