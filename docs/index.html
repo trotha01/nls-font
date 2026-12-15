@@ -54,16 +54,16 @@ SYSTEM-DEVELOPMENT TEAM.  &#x2191;</pre>
 <p style="font-size:13px;opacity:.75">Each sample has its own sliders, and every slider works on every sample. Boldness adds an outline. Emboss sets the rim, shade and trail (0% = none). Uneven-ness: 0 = exact strokes, 1 = the hand-drawn font as built, above 1 adds extra random shift, size and tilt per letter.</p>
 
 <h3>NLS 1968 Embossed</h3>
-<p>Exact strokes with the film's video emboss as sharp layers: a pale rim on one side and a dark shade on the other. The emboss slider moves the light left or right and sets how far it sits from the stroke.</p>
-<div class="sl" data-for="NLSEmb"><label>Boldness <output></output><input type="range" data-k="bold" min="0" max="3" step="0.1" value="0.9"></label><label>Emboss <output></output><input type="range" data-k="emb" min="-3" max="3" step="0.1" value="1"></label><label>Size <output></output><input type="range" data-k="size" min="12" max="72" step="1" value="24"></label><label>Letter spacing <output></output><input type="range" data-k="sp" min="-0.15" max="0.5" step="0.01" value="0"></label><label>Uneven-ness <output></output><input type="range" data-k="un" min="0" max="4" step="0.1" value="0"></label></div>
+<p>Exact strokes with the film's video emboss as sharp layers: measured from the film's SHOPLIST shot. The light rim is a scan-line overshoot: it shows just past a stroke's trailing edge, and only where open screen follows, so it is strong right of a lone upright and missing inside small counters. The other side gets a soft dark smear. The emboss slider moves the light left or right; 100% matches the film.</p>
+<div class="sl" data-for="NLSEmb"><label>Boldness <output></output><input type="range" data-k="bold" min="0" max="3" step="0.1" value="0.9"></label><label>Emboss <output></output><input type="range" data-k="emb" min="-2" max="2" step="0.1" value="1"></label><label>Size <output></output><input type="range" data-k="size" min="12" max="72" step="1" value="24"></label><label>Letter spacing <output></output><input type="range" data-k="sp" min="-0.15" max="0.5" step="0.01" value="0"></label><label>Uneven-ness <output></output><input type="range" data-k="un" min="0" max="4" step="0.1" value="0"></label></div>
 <div class="tb pv" data-fam="NLSEmb"></div>
 <h3>NLS 1968 Hand</h3>
 <p>The clean strokes made uneven like the film, without emboss: upright strokes heavier than flat ones, blobs where the beam paused, each letter slightly shifted, resized and tilted, and three versions of each letter rotated so neighbours differ.</p>
-<div class="sl" data-for="NLSHand"><label>Boldness <output></output><input type="range" data-k="bold" min="0" max="3" step="0.1" value="0.9"></label><label>Emboss <output></output><input type="range" data-k="emb" min="-3" max="3" step="0.1" value="0"></label><label>Size <output></output><input type="range" data-k="size" min="12" max="72" step="1" value="24"></label><label>Letter spacing <output></output><input type="range" data-k="sp" min="-0.15" max="0.5" step="0.01" value="0"></label><label>Uneven-ness <output></output><input type="range" data-k="un" min="0" max="4" step="0.1" value="1"></label></div>
+<div class="sl" data-for="NLSHand"><label>Boldness <output></output><input type="range" data-k="bold" min="0" max="3" step="0.1" value="0.9"></label><label>Emboss <output></output><input type="range" data-k="emb" min="-2" max="2" step="0.1" value="0"></label><label>Size <output></output><input type="range" data-k="size" min="12" max="72" step="1" value="24"></label><label>Letter spacing <output></output><input type="range" data-k="sp" min="-0.15" max="0.5" step="0.01" value="0"></label><label>Uneven-ness <output></output><input type="range" data-k="un" min="0" max="4" step="0.1" value="1"></label></div>
 <div class="tb pv" data-fam="NLSHand"></div>
 <h3>NLS 1968 Embossed Hand</h3>
 <p>Both: the hand-drawn letters with the emboss.</p>
-<div class="sl" data-for="NLSEmbHand"><label>Boldness <output></output><input type="range" data-k="bold" min="0" max="3" step="0.1" value="0.9"></label><label>Emboss <output></output><input type="range" data-k="emb" min="-3" max="3" step="0.1" value="1"></label><label>Size <output></output><input type="range" data-k="size" min="12" max="72" step="1" value="24"></label><label>Letter spacing <output></output><input type="range" data-k="sp" min="-0.15" max="0.5" step="0.01" value="0"></label><label>Uneven-ness <output></output><input type="range" data-k="un" min="0" max="4" step="0.1" value="1"></label></div>
+<div class="sl" data-for="NLSEmbHand"><label>Boldness <output></output><input type="range" data-k="bold" min="0" max="3" step="0.1" value="0.9"></label><label>Emboss <output></output><input type="range" data-k="emb" min="-2" max="2" step="0.1" value="1"></label><label>Size <output></output><input type="range" data-k="size" min="12" max="72" step="1" value="24"></label><label>Letter spacing <output></output><input type="range" data-k="sp" min="-0.15" max="0.5" step="0.01" value="0"></label><label>Uneven-ness <output></output><input type="range" data-k="un" min="0" max="4" step="0.1" value="1"></label></div>
 <div class="tb pv" data-fam="NLSEmbHand"></div>
 <h2>Why the film looks handwritten</h2>
 <ol>
@@ -103,7 +103,7 @@ t.addEventListener("input",()=>{try{localStorage.setItem("nls-try",t.value)}catc
 (function(){
 const ta=document.getElementById('cetext');
 const pal=document.createElement('style');document.head.appendChild(pal);
-const fmt={bold:v=>v.toFixed(1)+' px',emb:v=>v==0?'off':Math.abs(v).toFixed(1)+' px, light '+(v>0?'right':'left'),size:v=>v+' px',sp:v=>v.toFixed(2)+' em',un:v=>v.toFixed(1)};
+const fmt={bold:v=>v.toFixed(1)+' px',emb:v=>v==0?'off':Math.round(Math.abs(v)*100)+'% of film, light '+(v>0?'right':'left'),size:v=>v+' px',sp:v=>v.toFixed(2)+' em',un:v=>v.toFixed(1)};
 function rnd(i,k){let x=Math.sin(i*12.9898+k*78.233)*43758.5453;return (x-Math.floor(x))*2-1}
 const al=(v,m)=>Math.min(1,v*m).toFixed(3);
 function renderOne(sl){
@@ -112,15 +112,29 @@ function renderOne(sl){
  const hand=v.un>=0.5,fam=hand?'NLSEmbHand':'NLSEmb',pn='--p'+f;
  pv.style.fontFamily=fam+',monospace';pv.style.fontPalette=pn;
  pv.dataset.pal=`@font-palette-values ${pn}{font-family:${fam};override-colors:1 rgba(0,0,0,0),2 rgba(0,0,0,0)}`;
- const d=v.emb;pv.style.textShadow=d?`${d}px 0 0 rgba(255,255,255,.07),${-d}px 0 0 rgba(0,0,0,.10)`:'none';
+ const d=v.emb,fs=v.size;pv.style.textShadow='none';
+ // Emboss measured from the 1968 SHOPLIST shot: the light rim is a scan-line overshoot. It sits 0.05-0.17em past a stroke's trailing edge,
+ // peaks at 0.09em, and shows only where at least 0.15em of open screen follows (none inside small counters). The other side gets a soft dark smear.
+ if(!d){pv.style.filter='none'}else{
+  const sg=Math.sign(d),m=Math.abs(d),u=fs,id='emb'+f;let el=document.getElementById(id);
+  if(!el){el=document.createElementNS('http://www.w3.org/2000/svg','svg');el.setAttribute('width',0);el.setAttribute('height',0);el.style.position='absolute';document.body.appendChild(el)}
+  const gp=0.15*u;
+  el.innerHTML=`<filter id="${id}f" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+   <feMorphology in="SourceAlpha" operator="dilate" radius="${0.06*u*m} 0" result="w"/><feOffset in="w" dx="${sg*0.11*u*m}" result="o1"/><feOffset in="SourceAlpha" dx="${sg*0.04*u*m}" result="o0"/><feComposite in="o1" in2="o0" operator="out" result="o"/><feGaussianBlur in="o" stdDeviation="${0.02*u*m} 0.01" result="ob"/>
+   <feMorphology in="SourceAlpha" operator="dilate" radius="${gp/2} 0" result="dl"/><feOffset in="dl" dx="${-sg*gp/2}" result="blk"/>
+   <feComposite in="ob" in2="blk" operator="out" result="rimA"/><feFlood flood-color="#fff" flood-opacity="${Math.min(1,0.6*m)}"/><feComposite in2="rimA" operator="in" result="rim"/>
+   <feOffset in="SourceAlpha" dx="${-sg*0.05*u*m}" result="so"/><feGaussianBlur in="so" stdDeviation="${0.04*u*m} 0.01" result="sb"/>
+   <feComposite in="sb" in2="SourceAlpha" operator="out" result="shA"/><feFlood flood-color="#000" flood-opacity="${Math.min(1,0.16*m)}"/><feComposite in2="shA" operator="in" result="sh"/>
+   <feMerge><feMergeNode in="sh"/><feMergeNode in="rim"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
+  pv.style.filter=`url(#${id}f)`}
  pv.style.fontSize=v.size+'px';pv.style.letterSpacing=v.sp+'em';
  pv.style.webkitTextStroke=v.bold>0?v.bold+'px #141816':'0';
- const u=Math.max(0,v.un-1);pv.textContent='';let i=0;
+ const u=Math.max(0,v.un-1);pv.textContent='';const box=pv,inner=document.createElement('div');inner.style.filter=pv.style.filter;pv.style.filter='none';pv.appendChild(inner);let i=0;
  for(const ch of ta.value){
-  if(ch==='\n'){pv.appendChild(document.createElement('br'));i++;continue}
+  if(ch==='\n'){inner.appendChild(document.createElement('br'));i++;continue}
   const s=document.createElement('span');s.textContent=ch;
   if(u>0&&ch!==' ')s.style.transform=`translate(${rnd(i,4)*0.02*u}em,${rnd(i,1)*0.05*u}em) rotate(${rnd(i,3)*2*u}deg) scale(${1+rnd(i,2)*0.03*u})`;
-  pv.appendChild(s);i++}
+  inner.appendChild(s);i++}
  pal.textContent=[...document.querySelectorAll('.pv')].map(p=>p.dataset.pal||'').join('');
 }
 const sls=[...document.querySelectorAll('.sl')];

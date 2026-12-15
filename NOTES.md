@@ -70,3 +70,10 @@ Frames t543, t1530, t1605 (1440 px wide). Pixels beside each stroke edge, compar
 - Right side: median 11 to 13 levels *darker* than background at 3 to 6 px; the brightest 10% reach only 0 to +18 levels. There is no bright white rim.
 - Left side: about 3 to 7 levels darker again than the right side at 3 to 6 px; the darkest 10% reach -25 to -40.
 - The specimen therefore uses a highlight of white at 7% (about +6 to +8 levels on the film's grey) and a shade of black at 10%.
+
+### SHOPLIST shot (Trevor's reference, 2026-12-15)
+Edge profiles by how much open screen follows the edge (image 1466 px wide, glyphs about 45 px tall):
+- Right of a stroke with 12+ px open after it: a bright bump starting about 3 px out, peaking at +31 levels about 6 to 7 px out, gone by about 11 px.
+- Right of a stroke with less than 10 px before the next stroke (counters, between close strokes): no bump, only dark blur.
+- Left of a stroke: dark smear only (-35 at 3 px, fading by about 9 px), no highlight.
+So the rim is a scan-line overshoot after a dark-to-light change that needs open screen to show. The specimen draws it with an SVG filter: a band 0.04 to 0.17 em past the trailing edge, removed wherever a stroke lies within 0.15 em ahead.
