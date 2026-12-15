@@ -22,7 +22,7 @@ UPM = 1000
 UNIT = G.UNIT  # font units per grid step
 ADVANCE = round(G.ADVANCE * UNIT * G.XSCALE)
 FAMILY = "NLS 1968"
-VERSION = "0.1"
+VERSION = "0.2"
 
 
 def outline(strokes, weight):

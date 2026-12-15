@@ -80,3 +80,10 @@ So the rim is a scan-line overshoot after a dark-to-light change that needs open
 
 ### Scan-line simulation (2026-12-15)
 The newest specimen sample draws the letters on a canvas, then runs every row through a simulated video chain in the scan direction: a fast low-pass (tau 0.035 em) plus peaking K*(fast - slow), slow tau 0.06 em, K 6 at 100%, with a 0.05 em smear on the leading side. Measured on the render (32 px): +30 levels right of open edges, matching the SHOPLIST shot (+31). Its narrow-gap suppression is weaker than the film at this size.
+
+## Width and weight against the SHOPLIST shot (2026-12-15)
+Rendered APPLES, BANANAS, SOUP, ASPIRIN, blurred to the film, compared at the film word height (half-max boxes).
+- Before (XSCALE 1.15, WEIGHT 85): words 10-22% too wide (film/ours 0.78-0.90), ink coverage 0.40-0.48 vs film 0.57-0.66, rms 0.32.
+- After (XSCALE 1.05, WEIGHT 130): width film/ours 0.91-1.01, ink 0.58-0.66 vs 0.57-0.66, rms 0.25.
+- An earlier reading of 15-25% too wide came from a browser render with extra letter spacing; it was wrong.
+- Left over: per-letter placement and shapes (the film letters wander), not width or weight.

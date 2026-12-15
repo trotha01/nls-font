@@ -8,11 +8,11 @@ import math
 
 UNIT = 100        # font units per grid step (UPM 1000)
 ADVANCE = 6       # grid steps per character cell (monospaced), before XSCALE
-XSCALE = 1.15     # demo frames show glyphs about 0.8 as wide as tall
+XSCALE = 1.05     # measured 2026-12-15 against the SHOPLIST shot (1.15 was about 12% too wide)
 LSB = 100         # font units before the glyph box
 CAPHEIGHT = 6
 XHEIGHT = 6       # the 1968 generator had no lower case; lower case maps to capitals
-WEIGHT = 85       # stroke width in font units (Regular)
+WEIGHT = 130      # stroke width in font units (Regular); about 1.5x the first build, matched to ink coverage in the SHOPLIST shot
 
 c = 0.6  # corner chamfer used for the rounded-rectangle look of the CRT strokes
 
